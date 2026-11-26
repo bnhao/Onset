@@ -1,20 +1,46 @@
 @import 'tailwindcss';
 
+/*
+  Onset — night ink ramp + one bedside-lamp accent.
+  Direction: hushed, exact, nocturnal. A bedroom at 1 a.m.
+*/
 @theme {
-  --color-deep-indigo: #1e1b4b;
-  --color-violet-accent: #7c3aed;
-  --color-muted-cyan: #22d3ee;
-  --color-bioluminescent: #818cf8;
-  --color-slate-deep: #0f172a;
-  --color-slate-darker: #020617;
+  /* Neutral ramp, tinted toward night ink */
+  --color-deep: #07080d;
+  --color-page: #0b0d14;
+  --color-card: #11141c;
+  --color-raised: #1a1e28;
+  --color-line: rgb(238 240 245 / 0.08);
+  --color-line-strong: rgb(238 240 245 / 0.14);
+
+  /* Text roles */
+  --color-ink: #eef0f5;
+  --color-ink-2: #a3a9b8;
+  --color-ink-3: #7a8296;
+
+  /* Accent: a bedside lamp turned low */
+  --color-lamp: #e0a060;
+  --color-lamp-hover: #e9b07a;
+  --color-lamp-ink: #1a1206;
+
+  /* Semantic, toned for the ramp */
+  --color-positive: #4cc38a;
+  --color-negative: #e5484d;
+
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+
+  --ease-night: cubic-bezier(0.2, 0, 0, 1);
 }
 
 :root {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #020617;
+  color: var(--color-ink);
+  background-color: var(--color-page);
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -23,6 +49,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 64px;
 }
 
 body {
@@ -31,6 +58,22 @@ body {
 }
 
 ::selection {
-  background-color: rgba(124, 58, 237, 0.3);
-  color: white;
+  background-color: rgb(224 160 96 / 0.3);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

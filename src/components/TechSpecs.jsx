@@ -1,75 +1,48 @@
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import SectionHeader from './SectionHeader';
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay: i * 0.15, ease: 'easeOut' },
-  }),
+const icons = {
+  nightstand: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="11" width="16" height="9" rx="1.5" />
+      <path d="M4 15h16M9 7h6" />
+    </svg>
+  ),
+  mattress: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M3 18v2M21 18v2" />
+      <path d="M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+    </svg>
+  ),
+  noWearable: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="7" y="7" width="10" height="10" rx="2" />
+      <path d="M9 7V3h6v4M9 17v4h6v-4M4 4l16 16" />
+    </svg>
+  ),
 };
 
-function SpecBlock({ badgeKey, titleKey, descKey, specsKey, variant, index }) {
+function SpecBlock({ prefix, icon }) {
   const { t } = useTranslation();
-  const specs = t(specsKey, { returnObjects: true });
-  const isPrimary = variant === 'primary';
+  const specs = t(`tech.${prefix}.specs`, { returnObjects: true });
 
   return (
-    <motion.div
-      custom={index}
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-50px' }}
-      className="relative group"
-    >
-      <div className={`relative p-8 rounded-2xl border h-full ${isPrimary
-          ? 'border-violet-accent/20 bg-gradient-to-br from-violet-accent/5 to-transparent'
-          : 'border-white/5 bg-white/[0.02]'
-        }`}>
-        {/* Label */}
-        <div className="flex items-center gap-3 mb-4">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isPrimary
-              ? 'bg-violet-accent/10 border border-violet-accent/20 text-violet-400'
-              : 'bg-muted-cyan/10 border border-muted-cyan/20 text-muted-cyan'
-            }`}>
-            {isPrimary ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-                <path d="M9 10c1-1.5 2-1.5 3 0s2 1.5 3 0" />
-                <line x1="12" y1="18" x2="12.01" y2="18" />
-              </svg>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
-            )}
-          </div>
-          <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium tracking-wider uppercase ${isPrimary
-              ? 'bg-violet-accent/10 border border-violet-accent/20 text-violet-400'
-              : 'bg-muted-cyan/10 border border-muted-cyan/20 text-muted-cyan'
-            }`}>
-            {t(badgeKey)}
-          </span>
-        </div>
-
-        <h3 className="text-xl font-bold text-white mb-3">{t(titleKey)}</h3>
-        <p className="text-gray-400 leading-relaxed mb-6">{t(descKey)}</p>
-
-        {/* Specs list */}
-        <ul className="space-y-3">
-          {Array.isArray(specs) && specs.map((spec, i) => (
-            <li key={i} className="flex items-start gap-3">
-              <div className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${isPrimary ? 'bg-violet-accent' : 'bg-muted-cyan'
-                }`} />
-              <span className="text-sm text-gray-300 font-mono">{spec}</span>
+    <div className="flex h-full flex-col rounded-2xl border border-line bg-card p-6 sm:p-8">
+      <div className="flex items-center justify-between">
+        <span className="text-ink-3">{icon}</span>
+        <span className="text-sm text-ink-3">{t(`tech.${prefix}.badge`)}</span>
+      </div>
+      <h3 className="mt-6 text-xl font-medium text-ink">{t(`tech.${prefix}.title`)}</h3>
+      <p className="mt-3 leading-relaxed text-ink-2">{t(`tech.${prefix}.desc`)}</p>
+      <ul className="mt-6 border-t border-line">
+        {Array.isArray(specs) &&
+          specs.map((spec) => (
+            <li key={spec} className="flex h-10 items-center border-b border-line font-mono text-[13px] text-ink-2 last:border-b-0">
+              {spec}
             </li>
           ))}
-        </ul>
-      </div>
-    </motion.div>
+      </ul>
+    </div>
   );
 }
 
@@ -77,91 +50,21 @@ export default function TechSpecs() {
   const { t } = useTranslation();
 
   return (
-    <section id="tech" className="relative py-24 sm:py-32 bg-slate-darker">
-      {/* Section divider glow */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-muted-cyan/20 to-transparent" />
+    <section id="tech" className="border-t border-line bg-page py-24 sm:py-32">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+        <SectionHeader label={t('tech.badge')} title={t('tech.headline')} />
 
-      {/* Ambient background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute bottom-0 left-1/4 w-[600px] h-[400px] bg-muted-cyan/3 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative max-w-6xl mx-auto px-6">
-        {/* Badge */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mb-4"
-        >
-          <span className="inline-flex items-center px-3 py-1 rounded-full border border-muted-cyan/20 bg-muted-cyan/5 text-muted-cyan text-xs font-medium tracking-widest uppercase">
-            {t('tech.badge')}
-          </span>
-        </motion.div>
-
-        {/* Headline */}
-        <motion.h2
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight"
-        >
-          <span className="text-white">{t('tech.headline')}</span>{' '}
-          <span className="bg-gradient-to-r from-muted-cyan to-violet-accent bg-clip-text text-transparent">
-            {t('tech.headlineAccent')}
-          </span>
-        </motion.h2>
-
-        {/* Explicit No-Wearable / No Xiaomi Band 8 Notice */}
-        <motion.div
-          variants={fadeUp}
-          custom={1}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mt-10 p-6 rounded-2xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/[0.06] via-muted-cyan/[0.04] to-transparent"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 flex-shrink-0">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-              </svg>
-            </div>
-            <div>
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono uppercase tracking-wider mb-2">
-                {t('tech.noWearableNotice.badge')}
-              </span>
-              <h3 className="text-lg font-bold text-white">
-                {t('tech.noWearableNotice.title')}
-              </h3>
-              <p className="mt-1.5 text-sm text-gray-300 leading-relaxed max-w-3xl">
-                {t('tech.noWearableNotice.desc')}
-              </p>
-            </div>
+        <div className="mt-12 flex max-w-3xl gap-4">
+          <span className="mt-1 shrink-0 text-ink-3">{icons.noWearable}</span>
+          <div>
+            <h3 className="text-base font-medium text-ink">{t('tech.noWearableNotice.title')}</h3>
+            <p className="mt-2 leading-relaxed text-ink-2">{t('tech.noWearableNotice.desc')}</p>
           </div>
-        </motion.div>
+        </div>
 
-        {/* Spec Blocks */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <SpecBlock
-            badgeKey="tech.primary.badge"
-            titleKey="tech.primary.title"
-            descKey="tech.primary.desc"
-            specsKey="tech.primary.specs"
-            variant="primary"
-            index={0}
-          />
-          <SpecBlock
-            badgeKey="tech.fallback.badge"
-            titleKey="tech.fallback.title"
-            descKey="tech.fallback.desc"
-            specsKey="tech.fallback.specs"
-            variant="fallback"
-            index={1}
-          />
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          <SpecBlock prefix="primary" icon={icons.nightstand} />
+          <SpecBlock prefix="fallback" icon={icons.mattress} />
         </div>
       </div>
     </section>

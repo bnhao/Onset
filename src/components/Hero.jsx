@@ -1,106 +1,90 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import WaitlistForm from './WaitlistForm';
+import NightTimeline from './NightTimeline';
+
+const enter = {
+  hidden: { opacity: 0, y: 8 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, delay: 0.05 + i * 0.06, ease: [0.2, 0, 0, 1] },
+  }),
+};
 
 export default function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-darker pt-24 pb-16">
-      {/* Ambient glow orbs */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-violet-accent/8 rounded-full blur-[128px] animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-muted-cyan/6 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '2s' }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-deep-indigo/10 rounded-full blur-[150px]" />
-      </div>
-
-      {/* Grid pattern overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }}
+    <section className="relative isolate overflow-hidden bg-page">
+      {/* Scene: a nightstand at 1 a.m. */}
+      <img
+        src="/hero-night.jpg"
+        alt={t('hero.sceneAlt')}
+        width="1376"
+        height="768"
+        fetchPriority="high"
+        className="absolute inset-0 -z-10 h-full w-full object-cover object-[72%_35%] opacity-90"
       />
+      <div
+        className="absolute inset-0 -z-10 bg-page/55 md:bg-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            'linear-gradient(90deg, #0b0d14 0%, rgb(11 13 20 / 0.82) 32%, rgb(11 13 20 / 0.2) 62%, rgb(11 13 20 / 0) 100%)',
+        }}
+        aria-hidden="true"
+      />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-page via-page/70 to-transparent" aria-hidden="true" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-        {/* Tagline pill */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-accent/30 bg-violet-accent/5 text-violet-400 text-xs font-medium tracking-widest uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-accent animate-pulse" />
-            {t('hero.tagline')}
-          </span>
+      <div className="mx-auto flex min-h-[100svh] max-w-[1200px] flex-col px-6 pt-28 sm:px-8 lg:pt-40">
+        <motion.div initial="hidden" animate="visible" className="max-w-[600px]">
+          <motion.h1
+            variants={enter}
+            className="font-display text-[40px] leading-[1.08] tracking-[-0.02em] text-balance text-ink sm:text-[56px] lg:text-[64px] lg:leading-[1.04]"
+          >
+            {t('hero.headline')}
+          </motion.h1>
+
+          <motion.p variants={enter} custom={1} className="mt-6 max-w-[520px] text-lg leading-relaxed text-ink-2">
+            {t('hero.sub')}
+          </motion.p>
+
+          <motion.div variants={enter} custom={2} className="mt-8 max-w-[520px]">
+            <WaitlistForm compact />
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-3">
+              <span>{t('hero.ctaSub')}</span>
+              <a
+                href="#demo"
+                className="inline-flex items-center gap-1 text-ink-2 underline-offset-4 transition-colors duration-150 hover:text-ink hover:underline"
+              >
+                {t('hero.tryDemo')}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 5v14M19 12l-7 7-7-7" />
+                </svg>
+              </a>
+            </div>
+          </motion.div>
         </motion.div>
 
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="mt-8 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.05]"
-        >
-          <span className="text-white">{t('hero.headline')}</span>
-          <br />
-          <span className="bg-gradient-to-r from-violet-accent via-bioluminescent to-muted-cyan bg-clip-text text-transparent">
-            {t('hero.headlineAccent')}
-          </span>
-        </motion.h1>
-
-        {/* Subheadline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
-          className="mt-6 text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed"
-        >
-          {t('hero.sub')}
-        </motion.p>
-
-        {/* Submittable Waitlist Form (Compact Inline) */}
+        {/* The night, rising from the bottom edge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.9 }}
-          className="mt-10"
+          initial="hidden"
+          animate="visible"
+          variants={enter}
+          custom={3}
+          className="mt-auto pt-16"
         >
-          <WaitlistForm compact={true} />
-
-          {/* Secondary Actions & Metadata */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-gray-500">
-            <span>{t('hero.ctaSub')}</span>
-            <span className="hidden sm:inline text-white/20">·</span>
-            <a
-              href="#demo"
-              className="text-violet-400 hover:text-violet-300 transition-colors flex items-center gap-1 font-medium"
-            >
-              <span>{t('hero.tryDemo')}</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </a>
+          <div className="max-w-[760px] rounded-t-2xl border border-b-0 border-line bg-card/85 px-6 pb-10 pt-6 backdrop-blur-sm sm:px-8">
+            <div className="mb-8 flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-sm text-ink-2">{t('hero.tonight')}</p>
+              <span className="whitespace-nowrap font-mono text-[11px] text-ink-3">{t('demo.airplaneBadge')} · {t('demo.signalQuality')}</span>
+            </div>
+            <NightTimeline duration={450} height={104} />
           </div>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="mt-16 sm:mt-20"
-        >
-          <a href="#problem" className="inline-block group" aria-label="Scroll down">
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-              className="w-6 h-10 rounded-full border-2 border-white/20 group-hover:border-violet-400 transition-colors mx-auto flex items-start justify-center pt-2"
-            >
-              <div className="w-1 h-2 rounded-full bg-white/40 group-hover:bg-violet-400 transition-colors" />
-            </motion.div>
-          </a>
         </motion.div>
       </div>
     </section>
