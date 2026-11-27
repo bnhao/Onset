@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import WaitlistForm from './WaitlistForm';
+import { OnsetMark } from './Navbar';
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -13,15 +14,15 @@ export default function Footer() {
   ];
 
   return (
-    <footer id="waitlist" className="border-t border-line bg-page pt-24 sm:pt-32">
+    <footer id="waitlist" className="border-t border-line bg-deep pt-24 sm:pt-32">
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
         <WaitlistForm compact={false} />
 
         <div className="mt-24 flex flex-col items-start justify-between gap-6 border-t border-line py-8 sm:flex-row sm:items-center">
-          <div className="flex items-baseline gap-3">
-            <span className="text-[15px] font-medium text-ink">Onset</span>
-            <span className="font-mono text-xs text-ink-3">v1.0-alpha</span>
-          </div>
+          <a href="#" className="inline-flex items-center gap-2.5 text-[15px] font-medium text-ink">
+            <OnsetMark />
+            <span>Onset</span>
+          </a>
 
           <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-3" aria-label="Footer">
             {links.map((l) => (

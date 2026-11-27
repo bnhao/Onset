@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@vercel/functions": "^3.11.4",
     "framer-motion": "^11.0.0",
     "i18next": "^23.0.0",
     "i18next-browser-languagedetector": "^7.0.0",

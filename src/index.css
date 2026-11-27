@@ -16,7 +16,7 @@
   /* Text roles */
   --color-ink: #eef0f5;
   --color-ink-2: #a3a9b8;
-  --color-ink-3: #7a8296;
+  --color-ink-3: #838ca1;
 
   /* Accent: a bedside lamp turned low */
   --color-lamp: #e0a060;
@@ -25,7 +25,7 @@
 
   /* Semantic, toned for the ramp */
   --color-positive: #4cc38a;
-  --color-negative: #e5484d;
+  --color-negative: #ef6468;
 
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -72,8 +72,56 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Canonical accessible hide utility — stays out of layout even when focused/active */
+.visually-hidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link becomes visible when focused with keyboard */
+.skip-link:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Tabbar selected underline preserved in forced-colors mode via border */
+.stage-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 12px 0;
+  border-block-end: 2px solid var(--color-lamp);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -13,7 +13,7 @@ const Footer = lazy(() => import('./components/Footer'));
 
 function SectionLoader() {
   return (
-    <div className="flex items-center justify-center py-24">
+    <div className="flex items-center justify-center py-24" role="progressbar" aria-label="Loading section">
       <div className="h-6 w-6 animate-spin rounded-full border-[1.5px] border-line-strong border-t-ink-2" />
     </div>
   );
@@ -27,7 +27,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-page text-ink antialiased">
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <Suspense fallback={<SectionLoader />}>
           <Agitation />
