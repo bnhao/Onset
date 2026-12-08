@@ -17,12 +17,12 @@ const resources = {
       },
       hero: {
         headline: 'The alarm that starts when you fall asleep',
-        sub: 'Onset waits until it hears your breathing settle into sleep, then counts your full night from there. It runs on the phone on your nightstand, with nothing on your wrist.',
-        ctaSub: 'iOS beta in Q1 2027, phone only',
+        sub: 'Onset waits until you actually fall asleep, then counts your full night from there. Best with Apple Watch, and it works from your nightstand too.',
+        ctaSub: 'iPhone and Apple Watch beta in Q1 2027',
         tryDemo: 'Walk through a night',
         sceneAlt: 'A dark bedroom at 1 a.m. with a phone face-down on a wooden nightstand beside a dim bedside lamp',
         tonight: 'Tonight: 7h 30m counted from sleep onset',
-        offlineNote: 'Offline in airplane mode',
+        offlineNote: 'Processed on your devices',
       },
       timeline: {
         awake: 'Awake',
@@ -38,7 +38,7 @@ const resources = {
       },
       waitlist: {
         title: 'Join the iOS beta waitlist',
-        subtitle: 'Tell us how you sleep and where your phone rests overnight. We will send an immediate confirmation to your inbox and invite you in waves as beta slots open.',
+        subtitle: 'Tell us how you sleep and what you will track it with. We will send an immediate confirmation to your inbox and invite you in waves as beta slots open.',
         emailLabel: 'Email address',
         emailHint: 'We will send your waitlist confirmation here.',
         emailPlaceholder: 'you@example.com',
@@ -51,11 +51,11 @@ const resources = {
           biohacker: 'Athlete or recovery-focused',
           other: 'Light or anxious sleeper',
         },
-        deviceLabel: 'Where your phone sleeps',
+        deviceLabel: 'What you will sleep with',
         devices: {
-          nightstand: 'On the nightstand',
-          mattress: 'Near the pillow',
-          appleWatch: 'Undecided',
+          nightstand: 'iPhone on the nightstand',
+          mattress: 'iPhone near the pillow',
+          appleWatch: 'Apple Watch',
         },
         successTitle: "You're on the waitlist",
         successEmailSent: 'We just sent a confirmation email to {{email}} with your beta spot details.',
@@ -71,7 +71,7 @@ const resources = {
           emptyEmail: 'Enter your email address to receive your confirmation.',
           serverError: 'Could not complete signup right now. Try again in a moment.',
         },
-        privacyNote: 'One confirmation email now, one invite when the beta opens. Sleep audio never leaves your phone.',
+        privacyNote: 'One confirmation email now, one invite when the beta opens. Your sleep data never leaves your devices.',
       },
       demo: {
         headline: 'Walk through one night',
@@ -103,15 +103,15 @@ const resources = {
         stages: {
           setup: {
             name: 'Setup',
-            desc: 'Pick the hours of actual sleep you want, set an optional latest wake time, and place the phone face-down on your nightstand. Airplane mode stays on.',
+            desc: 'Pick the hours of actual sleep you want, set an optional latest wake time, and tap Engage on your Apple Watch, or set your iPhone face-down on the nightstand.',
           },
           latency: {
             name: 'Falling asleep',
-            desc: 'The screen goes pure black and hides the clock. Onset tracks breathing cadence and room stillness while you unwind, without counting these minutes against your night.',
+            desc: 'The screen goes pure black and hides the clock. Onset follows your heart rate and stillness (or your breathing, in nightstand mode) while you unwind, without counting these minutes against your night.',
           },
           onset: {
             name: 'Onset (+14m)',
-            desc: 'At 23:44 your breathing slows into a steady light-sleep rhythm and movement stops. Your {{duration}} countdown begins here.',
+            desc: 'At 23:44 your heart rate settles into a steady light-sleep rhythm and movement stops. Your {{duration}} countdown begins here.',
           },
           sliding: {
             name: 'Wake window',
@@ -173,7 +173,7 @@ const resources = {
         features: {
           latencyTracking: {
             title: 'Counts forward from sleep onset',
-            desc: 'Using only your iPhone, Onset detects the shift into steady sleep breathing and quiet stillness, then starts the duration you asked for.',
+            desc: 'Your Apple Watch detects the shift into a settled heart rate and quiet stillness (or, without a Watch, your iPhone listens for steady sleep breathing), then Onset starts the duration you asked for.',
             detail: 'Take ten minutes or forty—your sleep duration stays intact, with no mental math in the dark.',
           },
           circadianAnchoring: {
@@ -207,38 +207,38 @@ const resources = {
           },
           biohacker: {
             title: 'Athletes & light sleepers',
-            pain: 'Getting yanked out of slow-wave sleep leaves you groggy for hours, and wearing a tight watch or ring every night gets old fast.',
-            solution: 'A 15-minute wake window catches light sleep acoustically from your nightstand, with nothing strapped to your body.',
+            pain: 'Getting yanked out of slow-wave sleep leaves you groggy for hours, and a fixed alarm has no idea which stage you are in.',
+            solution: 'A 15-minute wake window aims for light sleep, using the Apple Watch you already train with.',
             tag: 'Clean recovery',
           },
         },
       },
       tech: {
-        headline: 'Runs on the phone you already own',
-        noWearableNotice: {
-          title: 'Nothing to wear, nothing to charge',
-          desc: 'No wrist strap, smart ring, or bedside dongle. Onset runs entirely on your iPhone in airplane mode, processing acoustic and motion signals in memory without recording or uploading bedroom audio.',
+        headline: 'Your Watch knows when you fall asleep',
+        notice: {
+          title: 'Best with Apple Watch, works without it',
+          desc: 'Your Apple Watch reads the moment your heart rate settles and you go still, which is the most accurate way Onset detects sleep. No Watch? Nightstand mode listens for your breathing from your iPhone instead. Either way, everything is processed on your devices and no bedroom audio is ever recorded or uploaded.',
         },
-        primary: {
+        watch: {
           badge: 'Recommended',
-          title: 'On the nightstand',
-          desc: 'Place your phone within arm’s reach on the bedside table. Onset listens for respiratory cadence and stillness through the built-in microphone to pinpoint sleep onset and light-sleep transitions.',
+          title: 'On your wrist',
+          desc: 'Wear your Apple Watch to bed. Onset follows your heart rate and movement as you settle, starts counting at sleep onset, and rings on both your wrist and your iPhone.',
           specs: [
-            'Contactless respiratory rate and rhythm tracking',
+            'Heart rate and motion from the Watch you already own',
             '15-minute light-sleep wake window',
-            '100% on-device inference in airplane mode',
-            'Zero audio saved to disk or sent to the cloud',
+            'Alarm on your wrist and your iPhone',
+            'Nothing saved to Apple Health or sent to the cloud',
           ],
         },
-        fallback: {
-          badge: 'Noisy rooms',
-          title: 'Near the pillow',
-          desc: 'Share a room, run a loud fan, or sleep beside a pet? Resting the phone on the corner of the mattress pairs CoreMotion micro-actigraphy with passive sensing.',
+        nightstand: {
+          badge: 'Beta',
+          title: 'On the nightstand',
+          desc: 'No Watch, or prefer not to sleep in one? Place your iPhone within arm’s reach and Onset listens for steady sleep breathing through the built-in microphone. In a noisy or shared room, rest it on the corner of the mattress to add motion sensing. Nightstand mode is still in beta, so set a latest wake time as a safety net.',
           specs: [
-            'CoreMotion accelerometer and gyroscope fusion',
-            'Detects stillness and slow-wave transitions',
-            'Minimal battery draw with OLED pixels off',
-            'Works with any standard iPhone, no accessories',
+            'Contactless breathing and stillness detection',
+            'Optional on-mattress motion sensing for noisy rooms',
+            'Works offline in airplane mode',
+            'Zero audio saved to disk or sent to the cloud',
           ],
         },
       },
@@ -261,12 +261,12 @@ const resources = {
       },
       hero: {
         headline: 'Le réveil qui démarre quand vous vous endormez',
-        sub: 'Onset attend que votre respiration se pose dans le sommeil, puis compte votre nuit complète à partir de cet instant. Sur le téléphone posé sur votre table de chevet, sans rien au poignet.',
-        ctaSub: 'Bêta iOS au T1 2027, téléphone seul',
+        sub: 'Onset attend que vous soyez vraiment endormi, puis compte votre nuit complète à partir de cet instant. Idéal avec l’Apple Watch, et possible depuis la table de chevet.',
+        ctaSub: 'Bêta iPhone et Apple Watch au T1 2027',
         tryDemo: 'Parcourir une nuit',
         sceneAlt: 'Une chambre sombre à 1 h du matin avec un téléphone posé face contre une table de chevet en bois près d’une lampe tamisée',
         tonight: 'Cette nuit : 7h 30m comptées dès l’endormissement',
-        offlineNote: 'Hors ligne en mode avion',
+        offlineNote: 'Traité sur vos appareils',
       },
       timeline: {
         awake: 'Éveil',
@@ -282,7 +282,7 @@ const resources = {
       },
       waitlist: {
         title: 'Rejoindre la bêta iOS',
-        subtitle: 'Indiquez votre profil et où dort votre téléphone. Nous vous envoyons immédiatement un e-mail de confirmation et ouvrons les accès par vagues.',
+        subtitle: 'Indiquez votre profil et l’appareil que vous utiliserez. Nous vous envoyons immédiatement un e-mail de confirmation et ouvrons les accès par vagues.',
         emailLabel: 'Adresse e-mail',
         emailHint: 'Votre confirmation d’inscription sera envoyée à cette adresse.',
         emailPlaceholder: 'vous@exemple.fr',
@@ -295,11 +295,11 @@ const resources = {
           biohacker: 'Athlète ou récupération',
           other: 'Sommeil léger ou anxieux',
         },
-        deviceLabel: 'Où dort votre téléphone',
+        deviceLabel: 'Avec quoi dormirez-vous',
         devices: {
-          nightstand: 'Table de chevet',
-          mattress: 'Près de l’oreiller',
-          appleWatch: 'À décider',
+          nightstand: 'iPhone sur la table de chevet',
+          mattress: 'iPhone près de l’oreiller',
+          appleWatch: 'Apple Watch',
         },
         successTitle: 'Vous êtes sur la liste',
         successEmailSent: 'Un e-mail de confirmation vient d’être envoyé à {{email}} avec le récapitulatif de votre inscription.',
@@ -315,7 +315,7 @@ const resources = {
           emptyEmail: 'Saisissez votre adresse e-mail pour recevoir la confirmation.',
           serverError: 'Inscription momentanément indisponible. Réessayez dans un instant.',
         },
-        privacyNote: 'Un e-mail de confirmation maintenant, une invitation à l’ouverture de la bêta. Aucun audio ne quitte votre téléphone.',
+        privacyNote: 'Un e-mail de confirmation maintenant, une invitation à l’ouverture de la bêta. Vos données de sommeil restent sur vos appareils.',
       },
       demo: {
         headline: 'Parcourez une nuit complète',
@@ -347,15 +347,15 @@ const resources = {
         stages: {
           setup: {
             name: 'Réglage',
-            desc: 'Choisissez vos heures de vrai sommeil, fixez si besoin une heure maximale, puis posez le téléphone face contre la table de chevet en mode avion.',
+            desc: 'Choisissez vos heures de vrai sommeil, fixez si besoin une heure maximale, puis touchez Démarrer sur votre Apple Watch ou posez l’iPhone face contre la table de chevet.',
           },
           latency: {
             name: 'Endormissement',
-            desc: 'L’écran devient totalement noir et masque l’heure. Onset suit le calme respiratoire sans décompter ces minutes de votre nuit.',
+            desc: 'L’écran devient totalement noir et masque l’heure. Onset suit votre fréquence cardiaque et votre immobilité (ou votre respiration, en mode table de chevet) sans décompter ces minutes de votre nuit.',
           },
           onset: {
             name: 'Sommeil (+14 min)',
-            desc: 'À 23:44, la respiration se stabilise en sommeil léger et les mouvements cessent. Votre décompte de {{duration}} démarre ici.',
+            desc: 'À 23:44, le rythme cardiaque se stabilise en sommeil léger et les mouvements cessent. Votre décompte de {{duration}} démarre ici.',
           },
           sliding: {
             name: 'Fenêtre de réveil',
@@ -417,7 +417,7 @@ const resources = {
         features: {
           latencyTracking: {
             title: "Décompte à partir de l'endormissement",
-            desc: "Avec votre seul iPhone, Onset repère le passage vers une respiration régulière et l'immobilité, puis lance la durée demandée.",
+            desc: "Votre Apple Watch repère l'apaisement du rythme cardiaque et l'immobilité (ou, sans montre, l'iPhone écoute votre respiration), puis Onset lance la durée demandée.",
             detail: 'Que vous mettiez dix ou quarante minutes à dormir, votre nuit reste complète.',
           },
           circadianAnchoring: {
@@ -451,38 +451,38 @@ const resources = {
           },
           biohacker: {
             title: 'Athlètes et dormeurs légers',
-            pain: 'Être tiré du sommeil lent profond laisse vaseux toute la matinée, et dormir avec une montre ou une bague finit par gêner.',
-            solution: 'Une fenêtre de 15 minutes capte le sommeil léger depuis la table de chevet, sans rien porter sur soi.',
+            pain: 'Être tiré du sommeil lent profond laisse vaseux toute la matinée, et un réveil fixe ignore dans quelle phase vous êtes.',
+            solution: 'Une fenêtre de 15 minutes vise le sommeil léger, avec l’Apple Watch que vous portez déjà à l’entraînement.',
             tag: 'Récupération nette',
           },
         },
       },
       tech: {
-        headline: 'Fonctionne sur le téléphone que vous avez déjà',
-        noWearableNotice: {
-          title: 'Rien à porter, rien à recharger',
-          desc: "Ni bracelet, ni montre, ni bague connectée. Onset tourne intégralement sur votre iPhone en mode avion et analyse respiration et mouvements en mémoire vive, sans jamais enregistrer ni transmettre l'audio.",
+        headline: 'Votre montre sait quand vous vous endormez',
+        notice: {
+          title: 'Idéal avec l’Apple Watch, possible sans',
+          desc: "Votre Apple Watch repère l'instant où votre fréquence cardiaque s'apaise et où vous cessez de bouger : c'est la détection la plus précise d'Onset. Pas de montre ? Le mode table de chevet écoute votre respiration depuis l'iPhone. Dans les deux cas, tout est traité sur vos appareils et aucun audio n'est enregistré ni transmis.",
         },
-        primary: {
+        watch: {
           badge: 'Recommandé',
-          title: 'Sur la table de chevet',
-          desc: "Posez le téléphone à portée de main. Onset écoute la régularité respiratoire via le microphone intégré pour détecter l'endormissement et la fenêtre de sommeil léger.",
+          title: 'Au poignet',
+          desc: "Gardez votre Apple Watch pour dormir. Onset suit votre fréquence cardiaque et vos mouvements, démarre le décompte à l'endormissement et sonne au poignet comme sur l'iPhone.",
           specs: [
-            'Suivi sans contact du rythme et de la stabilité respiratoires',
+            'Fréquence cardiaque et mouvements de votre montre',
             'Fenêtre de réveil de 15 minutes en sommeil léger',
-            'Modèle 100 % local, actif en mode avion',
-            'Aucun fichier audio stocké ni envoyé dans le cloud',
+            "Alarme au poignet et sur l'iPhone",
+            'Rien enregistré dans Santé ni envoyé dans le cloud',
           ],
         },
-        fallback: {
-          badge: 'Chambres bruyantes',
-          title: "Près de l'oreiller",
-          desc: 'Ventilateur, conjoint ou animal dans la chambre ? Posé au coin du matelas, le téléphone combine accéléromètre et gyroscope CoreMotion avec l’écoute passive.',
+        nightstand: {
+          badge: 'Bêta',
+          title: 'Sur la table de chevet',
+          desc: "Pas de montre, ou pas envie de dormir avec ? Posez l'iPhone à portée de main : Onset écoute la régularité de votre respiration via le microphone. Dans une chambre bruyante ou partagée, posez-le au coin du matelas pour ajouter la détection de mouvement. Ce mode est encore en bêta : fixez une heure de réveil maximale par sécurité.",
           specs: [
-            'Fusion accéléromètre et gyroscope CoreMotion',
-            'Détection fine du calme moteur et des cycles',
-            'Consommation minimale grâce à l’écran OLED éteint',
-            'Compatible iPhone standard, sans accessoire',
+            'Détection sans contact de la respiration et du calme',
+            'Détection de mouvement sur le matelas en option',
+            'Fonctionne hors ligne en mode avion',
+            'Aucun fichier audio stocké ni envoyé dans le cloud',
           ],
         },
       },

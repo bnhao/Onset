@@ -1,7 +1,7 @@
 # Onset — Sleep Duration Management
 
 > **Stop tracking sleep. Start engineering it.**  
-> The first smart alarm that counts forward from when you actually fall asleep — not when you set it. Powered by contactless on-device phone sensing and circadian science, with **zero wearables required**.
+> The first smart alarm that counts forward from when you actually fall asleep — not when you set it. Best with **Apple Watch** (heart rate + motion), with an iPhone **nightstand mode (beta)** for people who don't sleep in a watch. Everything runs on your devices.
 
 ---
 
@@ -21,7 +21,7 @@ Traditional alarms make an assumption that is biologically broken: **that you fa
 - **Interactive Live Demo:** Experience the 5 stages of the biological sleep lifecycle in-browser:
   1. *Setup:* Target sleep duration + Circadian Anchor fail-safe.
   2. *Latency Gap:* Clock suppressed, cortisol dropping, awaiting loss of consciousness.
-  3. *Sleep Onset Detected:* Contactless acoustic breathing & motion signals confirm sleep onset; timer engages.
+  3. *Sleep Onset Detected:* Apple Watch heart rate and stillness (or iPhone breathing in nightstand mode) confirm sleep onset; timer engages.
   4. *Sliding Window:* Tracks respiratory stability and light-sleep transitions to avoid Slow-Wave Sleep (SWS) awakenings, protecting Human Growth Hormone (HGH) release.
   5. *Optimal Wake:* Gentle progressive acoustic wake sequence during light sleep.
 - **Pure OLED Black Minimalist UI:** One input, one button, pure black screen (`#000000`) with zero visual light pollution to prevent melatonin suppression — fully compatible with Airplane Mode.
@@ -31,17 +31,18 @@ Traditional alarms make an assumption that is biologically broken: **that you fa
 
 ---
 
-## 🛠️ MVP Architecture (Phone-Only — No Wearable Required)
+## 🛠️ 1.0 Architecture (Watch-first, iPhone nightstand beta)
 
-> **Note:** Onset MVP does **not** use or require a **Xiaomi Band 8** or any wrist wearable. Most sleepers dislike wearing a watch to bed due to discomfort and overnight charging, and closed BLE ecosystems restrict live sensor streaming. Onset runs 100% locally on your smartphone.
+> **Why Watch-first:** on real nights measured against Apple Sleep, Watch onset landed within ~5 minutes on 4 of 5 nights, while iPhone nightstand mode was within 2 minutes on 2 of 3 nights but 71 minutes late on the third. Until nightstand mode has a larger validated sample, 1.0 leads with the Watch and labels the phone mode as beta. See the app repo (`bnhao/onset-alarm-ios`, `HANDOFF.md`).
 
-* **Primary Mode (Nightstand Contactless):** **iPhone Acoustic Breathing + Optional Bedside Sonar**
-  * Analyzes breathing cadence, respiratory stability, and micro-movements directly from your phone on the nightstand.
-  * Works **100% offline in Airplane Mode** (zero Wi-Fi, Cellular, or Bluetooth RF emissions overnight) and never saves raw bedroom audio to disk.
-  * Powers a 15-minute sliding window algorithm for optimal light-sleep awakening.
-* **Alternative Mode (Zero-Sonar / Noisy Rooms):** **On-Mattress CoreMotion & Passive Mic**
-  * Uses iPhone accelerometer + gyroscope (`CoreMotion`) on the mattress corner or passive microphone-only listening (zero ultrasonic emission — ideal for sensitive ears or pets).
-  * 100% on-device ML inference — zero cloud latency or privacy exposure.
+* **Primary Mode (Apple Watch):** **Wrist heart rate + CoreMotion**
+  * Detects the drop into a settled heart rate and stillness, then starts the target duration.
+  * Smart wake window in the final 15 minutes; the alarm rings on both the Watch and the iPhone (AlarmKit).
+  * Workouts used for live heart rate are always discarded, never saved to Apple Health.
+* **Nightstand Mode (beta, no Watch):** **iPhone microphone breathing + optional on-mattress CoreMotion**
+  * Analyzes breathing cadence and stillness in memory; never saves raw bedroom audio.
+  * Works fully offline in airplane mode.
+  * Recommended with a latest wake time as a safety net while accuracy is validated.
 
 ---
 
