@@ -8,16 +8,10 @@ const icons = {
       <path d="M4 15h16M9 7h6" />
     </svg>
   ),
-  mattress: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M3 18v2M21 18v2" />
-      <path d="M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
-    </svg>
-  ),
-  noWearable: (
+  watch: (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="7" y="7" width="10" height="10" rx="2" />
-      <path d="M9 7V3h6v4M9 17v4h6v-4M4 4l16 16" />
+      <path d="M9 7V3h6v4M9 17v4h6v-4M10 12h2l1-1.5" />
     </svg>
   ),
 };
@@ -56,16 +50,16 @@ export default function TechSpecs() {
         <SectionHeader title={t('tech.headline')} />
 
         <div className="mt-10 flex max-w-2xl gap-4">
-          <span className="mt-1 shrink-0 text-ink-3">{icons.noWearable}</span>
+          <span className="mt-1 shrink-0 text-ink-3">{icons.watch}</span>
           <div>
-            <h3 className="text-base font-medium text-ink">{t('tech.noWearableNotice.title')}</h3>
-            <p className="mt-1.5 leading-relaxed text-ink-2">{t('tech.noWearableNotice.desc')}</p>
+            <h3 className="text-base font-medium text-ink">{t('tech.notice.title')}</h3>
+            <p className="mt-1.5 leading-relaxed text-ink-2">{t('tech.notice.desc')}</p>
           </div>
         </div>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
-          <SpecBlock prefix="primary" icon={icons.nightstand} primary />
-          <SpecBlock prefix="fallback" icon={icons.mattress} />
+          <SpecBlock prefix="watch" icon={icons.watch} primary />
+          <SpecBlock prefix="nightstand" icon={icons.nightstand} />
         </div>
       </div>
     </section>

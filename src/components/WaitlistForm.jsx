@@ -83,7 +83,7 @@ export default function WaitlistForm({ compact = false, defaultPersona = 'develo
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState(''); // Honeypot
   const [role, setRole] = useState(defaultPersona);
-  const [device, setDevice] = useState('nightstand');
+  const [device, setDevice] = useState('appleWatch');
   const [hasInteracted, setHasInteracted] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -428,7 +428,7 @@ export default function WaitlistForm({ compact = false, defaultPersona = 'develo
       <fieldset className="mt-6">
         <legend className="mb-2.5 text-sm font-medium text-ink">{t('waitlist.deviceLabel')}</legend>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {['nightstand', 'mattress', 'appleWatch'].map((id) => {
+          {['appleWatch', 'nightstand', 'mattress'].map((id) => {
             const radioId = `${uid}-device-${id}`;
             const checked = device === id;
             return (
