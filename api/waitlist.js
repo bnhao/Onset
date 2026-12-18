@@ -14,10 +14,10 @@ const COPY = {
     detailsLabel: 'Your setup',
     emailRow: 'Email',
     roleRow: 'Profile',
-    deviceRow: 'Phone placement',
+    deviceRow: 'Device',
     nextSteps:
       'We are opening the iOS TestFlight beta in waves in Q1 2027. You will only hear from us again when your invite is ready.',
-    privacy: 'Onset runs offline in airplane mode. Bedroom audio never leaves your phone.',
+    privacy: 'Onset processes everything on your iPhone and Apple Watch. Bedroom audio is never recorded or uploaded.',
     signoff: '— The Onset team',
     roles: {
       developer: 'Developer or night owl',
@@ -26,9 +26,9 @@ const COPY = {
       other: 'Light or anxious sleeper',
     },
     devices: {
-      nightstand: 'On the nightstand',
-      mattress: 'Near the pillow',
-      appleWatch: 'Undecided',
+      nightstand: 'iPhone on the nightstand',
+      mattress: 'iPhone near the pillow',
+      appleWatch: 'Apple Watch',
     },
   },
   fr: {
@@ -40,10 +40,10 @@ const COPY = {
     detailsLabel: 'Votre configuration',
     emailRow: 'E-mail',
     roleRow: 'Profil',
-    deviceRow: 'Position du téléphone',
+    deviceRow: 'Appareil',
     nextSteps:
       "Nous ouvrons la bêta iOS TestFlight par vagues au T1 2027. Nous vous écrirons uniquement lorsque votre invitation sera prête.",
-    privacy: "Onset fonctionne hors ligne en mode avion. Aucun son ne quitte votre téléphone.",
+    privacy: "Onset traite tout sur votre iPhone et votre Apple Watch. Aucun son de la chambre n'est enregistré ni transmis.",
     signoff: "— L'équipe Onset",
     roles: {
       developer: 'Développeur ou couche-tard',
@@ -52,9 +52,9 @@ const COPY = {
       other: 'Sommeil léger ou anxieux',
     },
     devices: {
-      nightstand: 'Table de chevet',
-      mattress: "Près de l'oreiller",
-      appleWatch: 'À décider',
+      nightstand: 'iPhone sur la table de chevet',
+      mattress: "iPhone près de l'oreiller",
+      appleWatch: 'Apple Watch',
     },
   },
 };
