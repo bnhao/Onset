@@ -244,6 +244,8 @@ const resources = {
       },
       footer: {
         copy: '© 2027 Onset. Built for quiet nights.',
+        privacy: 'Privacy',
+        support: 'Support',
       },
     },
   },
@@ -488,6 +490,8 @@ const resources = {
       },
       footer: {
         copy: '© 2027 Onset. Conçu pour des nuits calmes.',
+        privacy: 'Confidentialité',
+        support: 'Assistance',
       },
     },
   },
