@@ -11,6 +11,8 @@ export default function Footer() {
     { href: '#demo', label: t('nav.demo') },
     { href: '#personas', label: t('nav.personas') },
     { href: '#tech', label: t('nav.tech') },
+    { href: '/privacy/', label: t('footer.privacy') },
+    { href: '/support/', label: t('footer.support') },
   ];
 
   return (
